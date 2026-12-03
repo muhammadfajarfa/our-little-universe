@@ -1696,3 +1696,174 @@ a {
 body.auth-checking {
     visibility: hidden;
 }
+
+
+/* =================================
+   MEMORIES - UPLOAD & EDIT FORM
+================================= */
+
+/* Upload Section */
+.admin-section {
+    max-width: 850px;
+    margin: 10px auto 55px;
+    padding: 35px 40px;
+    background: #FFFCF7;
+    border: 1px solid #E9DED0;
+    box-shadow: 0 8px 25px rgba(117, 96, 82, 0.07);
+}
+
+.admin-section[hidden] {
+    display: none !important;
+}
+
+.admin-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 500;
+    color: #756052;
+    margin-bottom: 25px;
+}
+
+/* Upload & Edit Form */
+#memory-upload-form,
+#edit-memory-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#memory-upload-form input,
+#memory-upload-form textarea,
+#edit-memory-form input,
+#edit-memory-form textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #E3D6C7;
+    background: #FFFFFF;
+    color: #756052;
+    font-family: 'Lato', sans-serif;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+#memory-upload-form input:focus,
+#memory-upload-form textarea:focus,
+#edit-memory-form input:focus,
+#edit-memory-form textarea:focus {
+    border-color: #D9B7B0;
+    box-shadow: 0 0 0 3px rgba(217, 183, 176, 0.15);
+}
+
+#memory-upload-form textarea,
+#edit-memory-form textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+#memory-upload-form input[type="file"],
+#edit-memory-form input[type="file"] {
+    padding: 12px;
+    background: #F8F3EA;
+}
+
+#edit-memory-form label {
+    color: #756052;
+    font-size: 13px;
+}
+
+/* Form Buttons */
+#memory-upload-form button,
+#edit-memory-form button {
+    align-self: flex-start;
+    padding: 13px 28px;
+    border: 1px solid #D9B7B0;
+    background: #D9B7B0;
+    color: #FFFFFF;
+    font-family: 'Lato', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#memory-upload-form button:hover,
+#edit-memory-form button:hover {
+    background: #B98F88;
+    border-color: #B98F88;
+}
+
+#upload-message,
+#edit-message {
+    margin-top: 15px;
+    color: #8B796B;
+    font-size: 13px;
+}
+
+/* Memory Action Buttons */
+.memory-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+.memory-actions button {
+    padding: 11px 20px;
+    border: 1px solid #D9B7B0;
+    background: transparent;
+    color: #756052;
+    font-family: 'Lato', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#edit-memory-button:hover {
+    background: #D9B7B0;
+    color: white;
+}
+
+#delete-memory-button {
+    border-color: #C58E83;
+    color: #A7655B;
+}
+
+#delete-memory-button:hover {
+    background: #A7655B;
+    color: white;
+}
+
+/* Edit Modal Form */
+#edit-memory-modal .modal-content {
+    max-width: 600px;
+    display: block;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+#edit-memory-modal .modal-details h2 {
+    margin-bottom: 25px;
+}
+
+/* Memories Responsive */
+@media (max-width: 600px) {
+    .admin-section {
+        margin: 10px 15px 40px;
+        padding: 25px 20px;
+    }
+
+    .admin-section h2 {
+        font-size: 23px;
+    }
+
+    #memory-upload-form button,
+    #edit-memory-form button {
+        width: 100%;
+    }
+
+    .memory-actions button {
+        flex: 1;
+    }
+}
