@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Little Universe</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-checking">
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="home.html" class="logo">Our Little Universe<span>♡</span></a>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="memories.html">Our Memories</a>
+            <a href="wishlist.html">Our Wishlist</a>
+            <a href="timeline.html">Our Timeline</a>
+            <a href="letters.html">Our Letters</a>
+            <a href="#" id="logout-button">Logout</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="hero-image">
+                <img src="assets/images/couple.png" alt="Azam and Citra">
+                <span class="image-caption">you & me, always ♡</span>
+            </div>
+
+            <div class="hero-content">
+                <p class="eyebrow">A LITTLE WORLD FOR TWO</p>
+
+                <h1>Our Little<br><span>Universe</span></h1>
+
+                <p class="tagline">
+                    A little world, made for two.
+                </p>
+
+                <div class="hero-divider"></div>
+
+                <p class="hero-quote">
+                    "Of all the places in this world,
+                    I'm glad our paths crossed."
+                </p>
+            </div>
+
+        </section>
+
+        <!-- Days Together -->
+        <section class="days-section">
+
+            <p class="section-label">OUR JOURNEY SO FAR</p>
+
+            <h2>Every day, a little more of us.</h2>
+
+            <div class="days-counter">
+                <span id="days-count">0</span>
+                <p>Days Together</p>
+            </div>
+
+            <p class="start-date">Since September 15, 2022</p>
+
+        </section>
+
+        <!-- Little Reminder -->
+        <section class="reminder-section">
+
+            <p class="section-label">A LITTLE NOTE FOR TODAY</p>
+
+            <div class="reminder-card">
+                <span class="reminder-icon">♡</span>
+
+                <p id="daily-reminder">
+                    You make ordinary days feel extraordinary.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Because every moment with you is a beautiful chapter.</p>
+        <span>Made with love, for two ♡</span>
+    </footer>
+
+   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="auth-guard.js"></script>
+<script src="logout.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

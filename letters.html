@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Letters | Our Little Universe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-checking"> 
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+        <a href="home.html" class="logo">Our Little Universe<span>♡</span></a>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="memories.html">Our Memories</a>
+            <a href="wishlist.html">Our Wishlist</a>
+            <a href="timeline.html">Our Timeline</a>
+            <a href="letters.html" class="active">Our Letters</a>
+            <a href="#" id="logout-button">Logout</a>
+        </nav>
+    </header>
+
+
+    <!-- LETTERS HEADING -->
+    <section class="letters-heading">
+        <p class="section-label">WORDS FROM THE HEART</p>
+        <h1>Our Letters</h1>
+        <p>
+            Little pieces of my heart, written for you.
+        </p>
+    </section>
+
+
+    <!-- LETTERS COLLECTION -->
+    <section class="letters-container">
+
+        <div class="letters-grid" id="letters-grid">
+
+            <!-- LETTER CARDS WILL APPEAR HERE -->
+
+        </div>
+
+    </section>
+
+
+    <!-- LETTER MODAL -->
+    <div class="letter-modal" id="letter-modal">
+
+        <div class="letter-modal-content">
+
+            <button class="letter-close" id="letter-close">&times;</button>
+
+
+            <h2 id="letter-title"></h2>
+
+            <p class="letter-date" id="letter-date"></p>
+
+            <div class="letter-divider"></div>
+
+            <div class="letter-body" id="letter-body"></div>
+
+            <p class="letter-signature">
+                With love, ♡
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <p>Because every moment with you is a beautiful chapter.</p>
+        <span>Made with love, for two ♡</span>
+    </footer>
+
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="auth-guard.js"></script>
+<script src="logout.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

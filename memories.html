@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Our Memories | Our Little Universe</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="auth-checking">
+
+    <!-- Navigation -->
+    <header class="navbar">
+        <a href="home.html" class="logo">Our Little Universe<span>♡</span></a>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="memories.html" class="active">Our Memories</a>
+            <a href="wishlist.html">Our Wishlist</a>
+            <a href="timeline.html">Our Timeline</a>
+            <a href="letters.html">Our Letters</a>
+            <a href="#" id="logout-button">Logout</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Page Heading -->
+        <section class="page-heading memories-heading">
+            <p class="section-label">A COLLECTION OF LITTLE MOMENTS</p>
+            <h1>Our <span>Memories</span></h1>
+            <p>Every picture holds a story worth remembering.</p>
+        </section>
+
+        <!-- Gallery -->
+
+        
+        <!-- Admin Upload -->
+
+<section id="admin-upload" class="admin-section" hidden>
+
+    <h2>Add a New Memory ♡</h2>
+
+    <form id="memory-upload-form">
+
+        <input
+            type="text"
+            id="memory-title"
+            placeholder="Memory Title"
+            required
+        >
+
+        <input
+            type="date"
+            id="memory-date"
+            required
+        >
+
+        <textarea
+            id="memory-description"
+            placeholder="Write your memory..."
+        ></textarea>
+
+        <input
+            type="file"
+            id="memory-image"
+            accept="image/*"
+            required
+        >
+
+        <button type="submit">
+            Save Memory ♡
+        </button>
+
+    </form>
+
+    <p id="upload-message"></p>
+
+</section>
+
+
+<!-- Gallery -->
+
+<section class="memories-section">
+
+            <!-- Gallery Information -->
+            <div class="gallery-info">
+                <p id="gallery-count">Showing 20 of 100 memories</p>
+                <p id="gallery-page">Page 1 of 5</p>
+            </div>
+
+            <!-- Photo Grid -->
+            <div class="memory-grid" id="memory-grid">
+                <!-- Photos will be displayed using JavaScript -->
+            </div>
+
+            <!-- Pagination -->
+            <div class="pagination" id="pagination">
+
+                <button id="prev-page" class="page-btn" disabled>
+                    ← Previous
+                </button>
+
+                <div id="page-numbers" class="page-numbers"></div>
+
+                <button id="next-page" class="page-btn">
+                    Next →
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Memory Detail Modal -->
+    <div class="memory-modal" id="memory-modal">
+
+        <div class="modal-content">
+
+            <button class="modal-close" id="modal-close">&times;</button>
+
+            <div class="modal-image-wrapper">
+                <div class="photo-placeholder">Photo coming soon ♡</div>
+                <img id="modal-image" src="" alt="Memory photo">
+            </div>
+
+            <div class="modal-details">
+
+                <h2 id="modal-title">Memory Title</h2>
+
+                <p class="modal-date" id="modal-date">Memory Date</p>
+
+                <div class="modal-divider"></div>
+
+                <p id="modal-description">
+                    A little story behind this memory.
+                </p>
+
+                <div class="memory-actions">
+
+    <button type="button" id="edit-memory-button">
+        Edit Memory
+    </button>
+
+    <button type="button" id="delete-memory-button">
+        Delete Memory
+    </button>
+
+</div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Edit Memory Modal -->
+<div class="memory-modal" id="edit-memory-modal">
+
+    <div class="modal-content">
+
+        <button class="modal-close" id="edit-modal-close">&times;</button>
+
+        <div class="modal-details">
+
+            <h2>Edit Memory ♡</h2>
+
+            <form id="edit-memory-form">
+
+                <input
+                    type="text"
+                    id="edit-memory-title"
+                    placeholder="Memory Title"
+                    required
+                >
+
+                <input
+                    type="date"
+                    id="edit-memory-date"
+                    required
+                >
+
+                <textarea
+                    id="edit-memory-description"
+                    placeholder="Write your memory..."
+                ></textarea>
+
+                <label for="edit-memory-image">
+                    Replace Photo (optional)
+                </label>
+
+                <input
+                    type="file"
+                    id="edit-memory-image"
+                    accept="image/*"
+                >
+
+                <button type="submit">
+                    Save Changes ♡
+                </button>
+
+            </form>
+
+            <p id="edit-message"></p>
+
+        </div>
+
+    </div>
+
+</div>
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Because every moment with you is a beautiful chapter.</p>
+        <span>Made with love, for two ♡</span>
+    </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="auth-guard.js"></script>
+<script src="logout.js"></script>
+<script src="script.js"></script>
+
+
+</body>
+</html>

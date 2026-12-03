@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Wishlist | Our Little Universe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-checking">
+
+    <!-- Navigation -->
+   
+<header class="navbar">
+
+    <a href="home.html" class="logo">Our Little Universe<span>♡</span></a>
+
+    <nav>
+        <a href="home.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="memories.html">Our Memories</a>
+        <a href="wishlist.html" class="active">Our Wishlist</a>
+        <a href="timeline.html">Our Timeline</a>
+        <a href="letters.html">Our Letters</a>
+        <a href="#" id="logout-button">Logout</a>
+    </nav>
+
+</header>
+
+
+    <!-- Page Heading -->
+    <header class="page-heading wishlist-heading">
+        <p class="section-label">Dreams, big and small</p>
+        <h1>Our Wishlist</h1>
+        <p>
+            Two different lists, countless little dreams.
+            Let's make them happen, one by one.
+        </p>
+    </header>
+
+    <!-- Wishlist Container -->
+    <main class="wishlist-container">
+
+        <div class="wishlist-columns">
+
+            <!-- Azam's Wishlist -->
+            <section class="wishlist-column">
+
+                <div class="wishlist-column-heading">
+                    <h2>Azam's Wishlist</h2>
+                    <p>Little things I want to do ♡</p>
+
+                    <div class="wishlist-counter">
+                        <span id="azam-completed">0</span>
+                        /
+                        <span>150</span>
+                        completed
+                    </div>
+                </div>
+
+                <div class="wishlist-list" id="azam-wishlist">
+                    <!-- Wishlist Azam dibuat melalui JavaScript -->
+                </div>
+
+            </section>
+
+            <!-- Citra's Wishlist -->
+            <section class="wishlist-column">
+
+                <div class="wishlist-column-heading">
+                    <h2>Citra's Wishlist</h2>
+                    <p>Little things I want to do ♡</p>
+
+                    <div class="wishlist-counter">
+                        <span id="citra-completed">0</span>
+                        /
+                        <span>150</span>
+                        completed
+                    </div>
+                </div>
+
+                <div class="wishlist-list" id="citra-wishlist">
+                    <!-- Wishlist Citra dibuat melalui JavaScript -->
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <p>Because every moment with you is a beautiful chapter.</p>
+        <span>Made with love, for two ♡</span>
+    </footer>
+
+   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+<script src="auth-guard.js"></script>
+<script src="logout.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
