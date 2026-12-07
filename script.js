@@ -4,7 +4,7 @@
 // HOME - DAYS TOGETHER COUNTER
 // =====================================
 
-const startDate = new Date(2022, 8, 15);
+const startDate = new Date(2022, 7, 3);
 const today = new Date();
 
 today.setHours(0, 0, 0, 0);
@@ -26,11 +26,11 @@ if (daysCount) {
 // =====================================
 
 const reminders = [
-    "You make ordinary days feel extraordinary.",
-    "My favorite place will always be beside you.",
-    "Every little moment with you means something.",
-    "In this universe, I'm glad I found you.",
-    "You are one of my favorite parts of life."
+    "Aku harap kamu selalu bahagia dimanapun .",
+    "Kamu masih jadi tempat aku pulang dan bersandar satu satunya .",
+    "Hai, Perempuan cantik nan Lucu",
+    "Di masa lalu, masa kini, dan masa depan kamu selalu jadi orangnya",
+    "Hai pudding coklatku"
 ];
 
 const randomReminder = Math.floor(
@@ -833,126 +833,292 @@ if (azamWishlist && citraWishlist) {
 
 }
 
+
 /* =================================
-   OUR LETTERS
+   OUR LETTERS - SUPABASE
 ================================= */
 
 const lettersGrid = document.getElementById("letters-grid");
 
 if (lettersGrid) {
 
-    // Letter Data
-    const letters = [
-        {
-            title: "A Letter for You",
-            date: "Add Date",
-            description: "A little message written from the heart...",
-            content: `Dear you,
-
-Write your letter here...
-
-With love, ♡`
-        },
-        {
-            title: "Things I Never Said",
-            date: "Add Date",
-            description: "Some words that have been waiting to be written...",
-            content: `Dear you,
-
-Write your letter here...
-
-With love, ♡`
-        },
-        {
-            title: "A Piece of My Heart",
-            date: "Add Date",
-            description: "A small piece of my heart, saved just for you...",
-            content: `Dear you,
-
-Write your letter here...
-
-With love, ♡`
-        },
-        {
-            title: "Thank You for Everything",
-            date: "Add Date",
-            description: "For every little thing that means so much...",
-            content: `Dear you,
-
-Write your letter here...
-
-With love, ♡`
-        }
-    ];
-
-
-    // Elements
+    // ELEMENTS
     const letterModal = document.getElementById("letter-modal");
     const letterClose = document.getElementById("letter-close");
+
     const letterTitle = document.getElementById("letter-title");
     const letterDate = document.getElementById("letter-date");
     const letterBody = document.getElementById("letter-body");
 
+    const addLetterButton = document.getElementById("add-letter-button");
+    const formSection = document.getElementById("letter-form-section");
+    const formHeading = document.getElementById("letter-form-heading");
 
-    // Display Letter Cards
-    letters.forEach((letter, index) => {
+    const letterForm = document.getElementById("letter-form");
+    const titleInput = document.getElementById("new-letter-title");
+    const dateInput = document.getElementById("new-letter-date");
+    const descriptionInput = document.getElementById("new-letter-description");
+    const contentInput = document.getElementById("new-letter-content");
 
-        const card = document.createElement("div");
+    const cancelButton = document.getElementById("cancel-letter-button");
+    const editButton = document.getElementById("edit-letter-button");
+    const deleteButton = document.getElementById("delete-letter-button");
+    const formMessage = document.getElementById("letter-form-message");
 
-        card.classList.add("letter-card");
-        card.setAttribute("tabindex", "0");
-        card.setAttribute("role", "button");
-
-        card.innerHTML = `
-            <h2>${letter.title}</h2>
-            <p class="card-description">${letter.description}</p>
-            <p class="card-date">${letter.date}</p>
-        `;
-
-        lettersGrid.appendChild(card);
+    let currentLetter = null;
+    let editingLetterId = null;
 
 
-        // Open Letter
-        function openLetter() {
+    // LOAD LETTERS
+    async function loadLetters() {
 
-            letterTitle.textContent = letter.title;
-            letterDate.textContent = letter.date;
-            letterBody.textContent = letter.content;
+        lettersGrid.innerHTML = "<p>Loading letters...</p>";
 
-            letterModal.classList.add("active");
+        const { data, error } = await supabaseClient
+            .from("letters")
+            .select("*")
+            .order("created_at", { ascending: false });
+
+        if (error) {
+            lettersGrid.textContent = "Failed to load letters.";
+            console.error(error);
+            return;
         }
 
-        card.addEventListener("click", openLetter);
+        lettersGrid.innerHTML = "";
 
-        card.addEventListener("keydown", function(event) {
-            if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                openLetter();
+        if (data.length === 0) {
+            lettersGrid.textContent = "No letters yet. Write your first letter ♡";
+            return;
+        }
+
+        data.forEach(letter => {
+
+            const card = document.createElement("div");
+            card.classList.add("letter-card");
+            card.setAttribute("tabindex", "0");
+            card.setAttribute("role", "button");
+
+            const title = document.createElement("h2");
+            title.textContent = letter.title;
+
+            const description = document.createElement("p");
+            description.classList.add("card-description");
+            description.textContent = letter.description || "";
+
+            const date = document.createElement("p");
+            date.classList.add("card-date");
+            date.textContent = formatLetterDate(letter.letter_date);
+
+            card.append(title, description, date);
+
+            function openLetter() {
+                currentLetter = letter;
+
+                letterTitle.textContent = letter.title;
+                letterDate.textContent = formatLetterDate(letter.letter_date);
+                letterBody.textContent = letter.content;
+
+                letterModal.classList.add("active");
             }
-        });
 
+            card.addEventListener("click", openLetter);
+
+            card.addEventListener("keydown", function(event) {
+                if (event.key === "Enter" || event.key === " ") {
+                    event.preventDefault();
+                    openLetter();
+                }
+            });
+
+            lettersGrid.appendChild(card);
+        });
+    }
+
+
+    // FORMAT DATE
+    function formatLetterDate(date) {
+
+        if (!date) return "";
+
+        const dateParts = date.split("-");
+
+        return new Date(
+            Number(dateParts[0]),
+            Number(dateParts[1]) - 1,
+            Number(dateParts[2])
+        ).toLocaleDateString("en-GB", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+    }
+
+
+    // OPEN ADD LETTER FORM
+    addLetterButton.addEventListener("click", function() {
+
+        editingLetterId = null;
+
+        letterForm.reset();
+
+        formHeading.textContent = "Write a New Letter";
+        document.getElementById("save-letter-button").textContent = "Save Letter";
+
+        formMessage.textContent = "";
+        formSection.hidden = false;
+
+        formSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
     });
 
 
-    // Close Letter Button
+    // CANCEL FORM
+    cancelButton.addEventListener("click", function() {
+
+        formSection.hidden = true;
+        letterForm.reset();
+        editingLetterId = null;
+        formMessage.textContent = "";
+    });
+
+
+    // SAVE LETTER
+    letterForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const letterData = {
+            title: titleInput.value.trim(),
+            letter_date: dateInput.value,
+            description: descriptionInput.value.trim(),
+            content: contentInput.value.trim()
+        };
+
+        if (!letterData.title || !letterData.letter_date || !letterData.content) {
+            formMessage.textContent = "Please complete the required fields.";
+            return;
+        }
+
+        const saveButton = document.getElementById("save-letter-button");
+
+        saveButton.disabled = true;
+        saveButton.textContent = "Saving...";
+
+        let result;
+
+        if (editingLetterId) {
+
+            result = await supabaseClient
+                .from("letters")
+                .update(letterData)
+                .eq("id", editingLetterId);
+
+        } else {
+
+            result = await supabaseClient
+                .from("letters")
+                .insert([letterData]);
+        }
+
+        if (result.error) {
+
+            formMessage.textContent = "Failed to save letter.";
+            console.error(result.error);
+
+        } else {
+
+            formMessage.textContent = "Letter saved successfully ♡";
+
+            letterForm.reset();
+            formSection.hidden = true;
+            editingLetterId = null;
+
+            await loadLetters();
+        }
+
+        saveButton.disabled = false;
+        saveButton.textContent = "Save Letter";
+    });
+
+
+    // EDIT LETTER
+    editButton.addEventListener("click", function() {
+
+        if (!currentLetter) return;
+
+        editingLetterId = currentLetter.id;
+
+        titleInput.value = currentLetter.title;
+        dateInput.value = currentLetter.letter_date;
+        descriptionInput.value = currentLetter.description || "";
+        contentInput.value = currentLetter.content;
+
+        formHeading.textContent = "Edit Your Letter";
+        document.getElementById("save-letter-button").textContent = "Update Letter";
+
+        formMessage.textContent = "";
+
+        letterModal.classList.remove("active");
+        formSection.hidden = false;
+
+        formSection.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+    });
+
+
+    // DELETE LETTER
+    deleteButton.addEventListener("click", async function() {
+
+        if (!currentLetter) return;
+
+        const confirmation = confirm(
+            "Are you sure you want to delete this letter?"
+        );
+
+        if (!confirmation) return;
+
+        const { error } = await supabaseClient
+            .from("letters")
+            .delete()
+            .eq("id", currentLetter.id);
+
+        if (error) {
+            alert("Failed to delete letter.");
+            console.error(error);
+            return;
+        }
+
+        letterModal.classList.remove("active");
+        currentLetter = null;
+
+        await loadLetters();
+    });
+
+
+    // CLOSE MODAL
     letterClose.addEventListener("click", function() {
         letterModal.classList.remove("active");
     });
 
-
-    // Close When Clicking Outside
     letterModal.addEventListener("click", function(event) {
         if (event.target === letterModal) {
             letterModal.classList.remove("active");
         }
     });
 
-
-    // Close With Escape Key
     document.addEventListener("keydown", function(event) {
         if (event.key === "Escape") {
             letterModal.classList.remove("active");
         }
     });
+
+
+    // INITIAL LOAD
+    loadLetters();
 
 }

@@ -7,11 +7,14 @@
     <title>Our Letters | Our Little Universe</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="auth-checking"> 
+
+<body class="auth-checking">
 
     <!-- NAVBAR -->
     <header class="navbar">
-        <a href="home.html" class="logo">Our Little Universe<span>♡</span></a>
+        <a href="home.html" class="logo">
+            Our Little Universe<span>♡</span>
+        </a>
 
         <nav>
             <a href="home.html">Home</a>
@@ -35,6 +38,64 @@
     </section>
 
 
+    <!-- ADD NEW LETTER BUTTON -->
+    <section class="letters-admin">
+        <button type="button" id="add-letter-button">
+            + Add New Letter
+        </button>
+    </section>
+
+
+    <!-- ADD LETTER FORM -->
+    <section class="letter-form-section" id="letter-form-section" hidden>
+
+        <h2 id="letter-form-heading">Write a New Letter</h2>
+
+        <form id="letter-form">
+
+            <input
+                type="text"
+                id="new-letter-title"
+                placeholder="Letter Title"
+                required
+            >
+
+            <input
+                type="date"
+                id="new-letter-date"
+                required
+            >
+
+            <textarea
+                id="new-letter-description"
+                placeholder="Write a short description..."
+                required
+            ></textarea>
+
+            <textarea
+                id="new-letter-content"
+                placeholder="Write your letter here..."
+                rows="12"
+                required
+            ></textarea>
+
+            <div class="letter-form-actions">
+                <button type="submit" id="save-letter-button">
+                    Save Letter
+                </button>
+
+                <button type="button" id="cancel-letter-button">
+                    Cancel
+                </button>
+            </div>
+
+            <p id="letter-form-message"></p>
+
+        </form>
+
+    </section>
+
+
     <!-- LETTERS COLLECTION -->
     <section class="letters-container">
 
@@ -47,13 +108,16 @@
     </section>
 
 
-    <!-- LETTER MODAL -->
+    <!-- LETTER DETAIL MODAL -->
     <div class="letter-modal" id="letter-modal">
 
         <div class="letter-modal-content">
 
-            <button class="letter-close" id="letter-close">&times;</button>
-
+            <button
+                class="letter-close"
+                id="letter-close"
+                type="button"
+            >&times;</button>
 
             <h2 id="letter-title"></h2>
 
@@ -67,6 +131,19 @@
                 With love, ♡
             </p>
 
+            <!-- EDIT AND DELETE BUTTONS -->
+            <div class="letter-actions">
+
+                <button type="button" id="edit-letter-button">
+                    Edit Letter
+                </button>
+
+                <button type="button" id="delete-letter-button">
+                    Delete Letter
+                </button>
+
+            </div>
+
         </div>
 
     </div>
@@ -75,14 +152,16 @@
     <!-- FOOTER -->
     <footer class="footer">
         <p>Because every moment with you is a beautiful chapter.</p>
-        <span>Made with love, for two ♡</span>
+        <span>Made with love, for you ♡</span>
     </footer>
 
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase-config.js"></script>
-<script src="auth-guard.js"></script>
-<script src="logout.js"></script>
-<script src="script.js"></script>
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="auth-guard.js"></script>
+    <script src="logout.js"></script>
+    <script src="script.js"></script>
+
 </body>
 </html>
